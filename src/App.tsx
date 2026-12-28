@@ -6,17 +6,18 @@ import type { Produit, LignePanier } from "./types";
 import { ajouterAuPanier, nombreArticles } from "./panier";
 import { retirerDuPanier } from "./panier";
 import { Panier } from "./components/Panier";
+import { BarreFiltres } from "./components/BarreFiltres";
 function App() {
   const [panier, setPanier] = useState<LignePanier[]>([]);
   const [recherche, setRecherche] = useState<string>("");
   const [categorie, setCategorie] = useState<string>("Toutes");
-  const Categories = ["Toutes", ...new Set(catalogue.map((produit) => produit.categorie))];
-  const termeRecherche = recherche.trim().toLowerCase();
-  const produitsFiltres = catalogue.filter((produit) => {
-    const correspondCategorie = categorie === "Toutes" || produit.categorie === categorie;
-    const correspondRecherche = termeRecherche === "" || produit.nom.toLowerCase().includes(termeRecherche);
-    return correspondCategorie && correspondRecherche;
-  });
+  const categories = ["Toutes", ...new Set(catalogue.map((produit) => produit.categorie))];
+  const texte = recherche.trim().toLowerCase();
+    const produitsAffiches = catalogue.filter((p) => {
+    const bonneCategorie = categorie === "toutes" || p.categorie === categorie;
+    const bonNom = p.nom.toLowerCase().includes(texte);
+return bonneCategorie && bonNom;
+});
   function ajouter(produit: Produit): void {
     setPanier(ajouterAuPanier(panier,produit));  
   }
@@ -28,27 +29,14 @@ return (
       <Entete nombreArticles={nombreArticles(panier)} />
       <main className="page">
         <section>
-          <div className="filtres">
-            <input
-              type="search"
-              value={recherche}
-              onChange={(e) => setRecherche(e.target.value)}
-              placeholder="Rechercher un produit..."
-              aria-label="Rechercher un produit"
-            />
-            <select
-              value={categorie}
-              onChange={(e) => setCategorie(e.target.value)}
-              aria-label="Filtrer par catégorie"
-            >
-              {Categories.map((cat) => (
-                <option key={cat} value={cat}>
-                  {cat}
-                </option>
-              ))}
-            </select>
-          </div>
-          <Catalogue produits={produitsFiltres} onAjouter={ajouter} />
+          <BarreFiltres
+          recherche={recherche} 
+          categorie={categorie}
+          categories={categories}
+          onRechercheChange={setRecherche}
+          onCategorieChange={setCategorie}
+/>
+          <Catalogue produits={produitsAffiches} onAjouter={ajouter} />
         </section>
         <Panier lignes={panier} onRetirer={retirer} />
       </main>
