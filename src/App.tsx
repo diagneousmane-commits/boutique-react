@@ -1,11 +1,11 @@
 import { Entete } from "./components/Entete";
-import { CarteProduit } from "./components/CarteProduit";
+import { Catalogue  } from "./components/Catalogue";
 import { catalogue } from "./catalogue";
 function App() {
 return (
   <>
     <Entete nombreArticles={0} />
-    <CarteProduit produit = {catalogue[3]} />
+    <Catalogue produits = {catalogue} />
   </>
   );
 }

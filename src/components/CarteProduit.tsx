@@ -12,7 +12,7 @@ export function CarteProduit({ produit }: CarteProduitProps) {
         <p className="prix">{formatPrix(produit.prix)}</p>
         <button type="button" disabled={epuise}>
         {epuise ? "Épuisé" : "Ajouter au panier"}
-            </button>
+        </button>
     </article>
     );
 }
