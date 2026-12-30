@@ -1,32 +1,18 @@
-# React + TypeScript + Vite
+# Boutique React (Atelier 2)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Application e-commerce modulaire développée avec **React**, **TypeScript** (`verbatimModuleSyntax`) et **Vite**, intégrant un catalogue filtrable, un panier interactif et une persistance locale via `localStorage`.
 
-Currently, two official plugins are available:
+## Comparaison Atelier 1 vs Atelier 2
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* **Combien de fois écriviez-vous `afficherPanier()` ou `afficherCatalogue()` ?**
+  * **Atelier 1** : **à chaque événement** (après chaque ajout, retrait, recherche ou changement de filtre), il fallait rappeler manuellement les fonctions de rendu pour garder le DOM synchronisé avec l'état.
+  * **Atelier 2** : **0 fois** (elles n'existent plus sous cette forme). React gère le rendu de manière déclarative : dès que `panier`, `recherche` ou `categorie` change via `setState`, l'arbre des composants (`Entete`, `BarreFiltres`, `Catalogue`, `CarteProduit`, `Panier`) se met à jour automatiquement.
 
-## React Compiler
+* **Quels fichiers sont identiques dans les deux ateliers ? Pourquoi ?**
+  * Les modules métier et utilitaires purs : `src/types.ts`, `src/catalogue.ts`, `src/outils.ts` et `src/panier.ts` (ainsi que la configuration de base du projet comme `package.json` / `index.html` selon l'initialisation).
+  * **Pourquoi** : ces fichiers ne dépendent pas du framework d'affichage. Les types, les données, le formatage des prix et les fonctions pures du panier (`ajouterAuPanier`, `retirerDuPanier`, `nombreArticles`, `totalPanier`) restent réutilisables sans réécriture.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **Avantage et difficulté ressentis avec React**
+  * **Avantage** : la séparation claire en composants réutilisables (`BarreFiltres`, `CarteProduit`, `Panier`) et la synchronisation automatique de l'interface (compteur d'en-tête, filtrage dérivé, persistance `localStorage` via `useEffect`).
+  * **Difficulté** : la rigueur du typage et des contrats de props en TypeScript (notamment `verbatimModuleSyntax` avec `import type`, la remontée d'état vers `App.tsx`, et les bugs subtils de casse/filtrage comme `"Toutes"` vs `"toutes"`).
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.

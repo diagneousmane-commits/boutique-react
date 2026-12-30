@@ -14,7 +14,7 @@ function App() {
   const categories = ["Toutes", ...new Set(catalogue.map((produit) => produit.categorie))];
   const texte = recherche.trim().toLowerCase();
     const produitsAffiches = catalogue.filter((p) => {
-    const bonneCategorie = categorie === "toutes" || p.categorie === categorie;
+    const bonneCategorie = categorie === "Toutes" || p.categorie === categorie;
     const bonNom = p.nom.toLowerCase().includes(texte);
 return bonneCategorie && bonNom;
 });
